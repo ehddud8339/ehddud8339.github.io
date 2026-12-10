@@ -1,9 +1,11 @@
 ---
 layout: post
-title: "논문 리뷰 - [FAST'26] Rearchitecting Buffered I/O in the Era of High-Bandwidth SSDs"
+title: " [FAST'26] Rearchitecting Buffered I/O in the Era of High-Bandwidth SSDs"
 date: 2026-02-07 12:00:00 +0900
-categories: [Linux, I/O Stack]
-tags: [SSD, Buffered I/O, Direct I/O]
+categories:
+  - 논문 리뷰
+tags:
+  - SSD
 ---
 
 이번에 읽은 논문은 FAST(File and Storage Technicals) 2026년에 발표된 **Rearchitecting Buffered I/O in the Era of High-Bandwidth SSDs**다.

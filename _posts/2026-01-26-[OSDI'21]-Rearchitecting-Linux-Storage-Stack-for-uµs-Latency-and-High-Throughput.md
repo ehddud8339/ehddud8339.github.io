@@ -1,9 +1,12 @@
 ---
 layout: post
-title: "논문 리뷰 - [OSDI'21] Rearchitecting Linux Storage Stack for µs Latency and High Throughput"
+title: 논문 리뷰 - [OSDI'21] Rearchitecting Linux Storage Stack for µs Latency and High Throughput
 date: 2026-01-26 23:00:00 +0900
-categories: [Linux, File system]
-tags: [SSD, Block Layer, Congestion Control]
+categories:
+  - 논문 리뷰
+tags:
+  - SSD
+  - Filesystem
 ---
 
 이번에 읽은 논문의 주제는 L-app(Latency-sensitive App)과 T-app(Throughput-bound App)이 실행 중인 환경에서 발생하는 요청 순서 문제를 해결하는 것이다.

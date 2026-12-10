@@ -1,9 +1,12 @@
 ---
 layout: post
-title: "논문 리뷰 - [FAST'25] Rethinking the Request-to-IO Transformation Process of File Systems for Full Utilization of High-Bandwidth SSDs"
+title: "[FAST'25] Rethinking the Request-to-IO Transformation Process of File Systems for Full Utilization of High-Bandwidth SSDs"
 date: 2026-01-25 23:00:00 +0900
-categories: [Linux, File system]
-tags: [SSD, NVM, Heterogenous system]
+categories:
+  - 논문 리뷰
+tags:
+  - SSD
+  - NVM
 ---
 
 오늘 읽은 논문은 FAST 2025년에 발표된 **Rethinking the Request-to-IO Transformation Process of File Systems for Full Utilization of High-Bandwidth SSDs**란 논문이다.
@@ -35,7 +38,7 @@ tags: [SSD, NVM, Heterogenous system]
 ![그림 5](assets/img/posts/2025-11-21/Fig5.png)
 그림 5는 싱글 스레드와 멀티 스레드 간의 성능 차이를 보여주며, 싱글 스레드에선 각 I/O를 그대로 내려 보내고 멀티 스레드에선 각 I/O를 32KB 단위로 쪼개서 내려보낸다. 이때 싱글 스레드 IO 패턴 대비 1.02배–1.56배 및 1.06배–1.65배 높은 걸 볼 수 있다.
 
-### Proposal Design
+1### Proposal Design
 이러한 실험을 통해 저자들은 아래의 세 가지 핵심 과제를 세우고 해결한다.
 1. 어떻게 다양한 오프셋과 크기의 쓰기를 효율적으로 분할하고, 비정렬된 범위의 쓰기를 처리할 수 있는가?
 2. 페이지 캐시를 사용하지 않고도 영속성(persistent)를 지킬 수 있는가?

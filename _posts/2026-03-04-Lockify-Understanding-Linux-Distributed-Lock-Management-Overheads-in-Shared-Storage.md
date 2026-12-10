@@ -1,9 +1,13 @@
 ---
 layout: post
-title: "논문 리뷰 - [FAST'26] Lockify: Understanding Linux Distributed Lock Management Overheads in Shared Storage"
+title: "[FAST'26] Lockify: Understanding Linux Distributed Lock Management Overheads in Shared Storage"
 date: 2026-03-04 12:00:00 +0900
-categories: [Linux, Shared Storage]
-tags: [FAST, DLM, Distributed Lock Manager, Lockify]
+categories:
+  - 논문 리뷰
+tags:
+  - FAST
+  - DLM
+  - Lockify
 ---
 
 이번에 읽은 논문은 FAST(File and Storage Technologies) 2026년에 발표된 **Lockify: Understanding Linux Distributed Lock Management Overheads in Shared Storage**이다. 이 논문은 공유 저장장치 환경에서 리눅스 분산 락 관리자(DLM)가 가지는 성능 병목 지점을 정밀하게 분석하고, 이를 개선한 Lockify 기법을 제안한다.

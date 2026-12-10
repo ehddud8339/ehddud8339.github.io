@@ -33,7 +33,7 @@ tags:
 	- TLC는 cell 당 3bit, SLC는 cell 당 1bit만 저장하여 2/3은 활용할 수 없게 되는 것.
 - 심지어 SLC WR에서 영구 저장을 위해 TLC로 이동하는 **reclamation**은 I/O 지연을 크게 증가시킨다.
 
-![[FlexHMB_fig2.png]]
+![Fig. 2](../assets/img/posts/2026-12-09/fig2.png)
 
 논문의 Fig 2.는 8GB 메모리를 가지는 모바일 환경에서 data-intensive 앱을 실행 시켰을 때, write 양과 사용하는 메모리를 보여준다.
 
@@ -50,7 +50,7 @@ HMB는 결국 휘발성 메모리이므로 **consistency**를 보장해야 하�
 
 ## 2. FlexHMB
 
-![[FlexHMB_fig3.png]]
+![Fig. 3](../assets/img/posts/2026-12-09/fig3.png)
 
 Fig. 3은 저자들의 제안 기법을 보여준다. 전체 구성 요소는
 1. **WB manager**
@@ -65,7 +65,7 @@ Fig. 3은 저자들의 제안 기법을 보여준다. 전체 구성 요소는
 
 ### 2.1 WB Manager
 
-![[FlexHMB fig4.png]]
+![Fig. 4](../assets/img/posts/2026-12-09/fig4.png)
 
 Fig. 4는 FlexHMB에서 `write()` requests의 처리 과정을 보여준다.
 
@@ -87,7 +87,7 @@ Read 요청에서는 local WB에 요청한 데이터가 있는지 확인하기 �
 
 ### 2.2 Write Transaction
 
-![[FlexHMB_fig5.png]]
+![Fig. 5](../assets/img/posts/2026-12-09/fig5.png)
 
 저자들은 **Order consistency**를 지키기 위해 **Transaction ID**(trID)를 도입하였다. SSD로 전달되는 모든 write request에 trID를 부여한다.
 - trID는 OOB(Out-of-Band) 영역에 trID와 transaction에 포함된 NAND page 수가 기록되어 있다.
@@ -103,7 +103,7 @@ Read 요청에서는 local WB에 요청한 데이터가 있는지 확인하기 �
 
 ### 2.3 HMB Manager
 
-![[FlexHMB_fig6.png]]
+![Fig. 6](../assets/img/posts/2026-12-09/fig6.png)
 
 마지막으론 **HMB manager** 기반의 동적 HMB 크기 조절이다. HMB manager는
 1. **DAM**(Detact and Arbitor Module):
@@ -119,7 +119,7 @@ Read 요청에서는 local WB에 요청한 데이터가 있는지 확인하기 �
 
 ## 3. Evaluation
 
-![[FlexHMB_table1.png]]
+![Table 1](../assets/img/posts/2026-12-09/table1.png)
 
 저자들은 TABLE 1과 같은 환경을 모사하여 아래와 같은 비교군을 만들어서 성능과 효율성, 오버헤드를 비교한다.
 
@@ -151,9 +151,10 @@ Read 요청에서는 local WB에 요청한 데이터가 있는지 확인하기 �
 | `noF` | No Fast-Forwarding | WB 공간이 확보될 때까지 대기      |
 | `N`   | No Buffer          | Write Buffer 미사용       |
 | `LE`  | Low-End            | 최대 64 MB WB, D와 F 적용   |
-논문을 읽는데, 각 비교군이 표로 설명되어 있지 않아 AI의 힘을 빌렸다...
 
-![[FlexHMB_fig8.png]]
+각 비교군이 표로 설명되어 있지 않아 읽기 힘들었다.
+
+![fig8](../assets/img/posts/2026-12-09/fig8.png)
 
 Fig. 8은 각 애플리케이션 및 동작에 따른 write(a), read(b) latency를 보여준다. 전체적으로 **FlexHMB-D-F**가 낮은 write, read 모두 낮은 latency를 보여주는데, **install, office**의 write latency에서 `noF`가 높은 지연을 유발한다.
 
