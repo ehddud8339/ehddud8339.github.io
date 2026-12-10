@@ -50,7 +50,7 @@ HMB의 개념은 어려울 것 없이, *"DRAM이 없다고? 그럼 호스트 DRA
 >  HPB는 NVMe가 아닌 JEDEC 기반의 UFS(Universal Flash Storage)에서 **L2P mapping caching**이라는 명확한 목적을 가지고 제안되었다. [논문](https://www.usenix.org/conference/hotstorage17/program/presentation/jeong)
 >  또한, HMB와 같이 SSD 컨트롤러가 아닌 **UFS 드라이버**(Driver)가 HPB에 접근할 수 있다는 점에서 차이가 있다.
 
-![[HMB figure.png|487]]HMB 개념도
+![HMB 개념도](C:\Users\NosLab-Windows\Github\ehddud8339.github.io\assets\img\posts\2026-12-08\HMB figure.png)
 
 위의 그림은 인터넷에 있던 여러 HMB figure를 조합해서 그린 개념도다.
 1. 호스트의 CPU가 NVMe SSD에게 NVMe CMD를 제출하면 
