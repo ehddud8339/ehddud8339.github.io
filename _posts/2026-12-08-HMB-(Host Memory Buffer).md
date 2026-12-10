@@ -10,6 +10,7 @@ tags:
   - DRAM-less
   - NVMe
 ---
+
 최근 AI의 폭발적인 발전으로 인해 DRAM(Dynamic Random Access Memory)의 가격이 크게 올랐다. 작년에 산 노트북이 여전히 가격 방어가 될 정도로 체감이 된다.
 
 > 최신 DDR5 32GB DRAM의 가격이 **무려 70 만원 대**를 형성하고 있다.(https://prod.danawa.com/info/?pcode=20644043)
@@ -50,7 +51,7 @@ HMB의 개념은 어려울 것 없이, *"DRAM이 없다고? 그럼 호스트 DRA
 >  HPB는 NVMe가 아닌 JEDEC 기반의 UFS(Universal Flash Storage)에서 **L2P mapping caching**이라는 명확한 목적을 가지고 제안되었다. [논문](https://www.usenix.org/conference/hotstorage17/program/presentation/jeong)
 >  또한, HMB와 같이 SSD 컨트롤러가 아닌 **UFS 드라이버**(Driver)가 HPB에 접근할 수 있다는 점에서 차이가 있다.
 
-![HMB 개념도](C:\Users\NosLab-Windows\Github\ehddud8339.github.io\assets\img\posts\2026-12-08\HMB figure.png)
+![HMB 개념도](../assets/img/posts/2026-12-08/HMB_overview.png)
 
 위의 그림은 인터넷에 있던 여러 HMB figure를 조합해서 그린 개념도다.
 1. 호스트의 CPU가 NVMe SSD에게 NVMe CMD를 제출하면 
@@ -65,7 +66,6 @@ NVMe spec에서 *"After a successful completion of a Set Features command enabli
 Linux v6.8 기준으로 `drivers/nvme/host/pci.c, core.c` 를 보면 NVMe 장치와 관련된 코드를 볼 수 있다.
 
 ```C
-
 // core.c
 static int nvme_init_identify(struct nvme_ctrl *ctrl)
 	...
@@ -128,7 +128,7 @@ struct nvme_host_mem_buf_desc {
 
 DMA 위치를 찾아갈 때에는 `((uint64_t)DW14 << 32) | (DW13 & ~0xfu)`로 시작 주소를 찾고, descriptor entry(16Byte) 씩 움직인다.
 
-![[HMB allocation figure.png|350]]
+![HMB 할당](../assets/img/posts/2026-12-08/HMB_alloc_fig.png)
 
 나는 HMB를 지원하는 하드웨어가 없으므로 [FEMU](https://github.com/MoatLab/FEMU) 를 활용하여 HMB를 사용해보자. HMB를 활성화하려면 기본 설정에 `hmpre`를 원하는 크기로 맞춰야 한다.
 
@@ -138,6 +138,7 @@ FEMU 설정 중에 HMB와 관련된 설정을 찾아보면, `hmb_mb`와 `hmb_ns`
 | -------- | -------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `hmb_mb` | `uint32` | `0`     | bbssd with mapping=dftl: CMT capacity and advertised Host Memory Buffer size in MiB. When enabled by the host, every CMT lookup adds hmb_ns. 0 (default) is off |
 | `hmb_ns` | `int32`  | `1000`  | with hmb_mb, ns per mapping lookup in the Host Memory Buffer, the PCIe round trip; 0 or more (default 1000)                                                     |
+
 HMB의 크기를 설정하는 것과 HMB 접근 지연을 설정하는 옵션이 있다.
 - **DFTL**(Demand-base Flash Translation Layer)는 NAND page buffer에 TP를 읽어 오고, 그 중 miss가 발생한 L2P entry만 가져오는 기법이다. [논문](https://dl.acm.org/doi/10.1145/1508244.1508271)
 - 하지만, FEMU 코드 상으로는 **SFTL**(Spatial-locality-aware FTL) 방식으로 전체 TP를 CMT(Cached Mapping Table)에 유지한다. [논문](https://ieeexplore.ieee.org/document/5937215)
@@ -202,6 +203,7 @@ hmmaxd    : 4096
 | Seq. Write  | 6,900 MB/s          | 6,450 MB/s (-6%)   | 6,300 MB/s (-9%)         |
 | Rand. Read  | 1,200K IOPS         | 700K IOPS (-42%)   | 850K IOPS (-29%)         |
 | Rand. Write | 1,550K IOPS         | 1,100K IOPS (-29%) | 1,350K IOPS (-13%)       |
+
 NAND flash 종류의 차이와 DRAM 여부가 생각보다 순차 접근에서는 큰 영향을 보이지는 않는다.
 임의 접근에서는 큰 체감이 될 정도로 차이가 나는데, HMB로 얼마나 회복할 수 있는지 실험을 해보자.
 
@@ -235,6 +237,7 @@ Node                  SN                   Model                                
 |     Threads      | 1                                                          |
 |  Total I/O size  | 32GB                                                       |
 |    Block Size    | Sequential accesses use 128KB &<br>Random accesses use 4KB |
+
 결과는 아래와 같다.
 
 |  Workloads  | HMB On (MB/s) | HMB Off (MB/s)  |
@@ -243,7 +246,9 @@ Node                  SN                   Model                                
 | Seq. Write  | 2252          | 2252 **(-3%)**  |
 | Rand. Read  | 54.3          | 27.5 **(-49%)** |
 | Rand. Write | 396           | 118 **(-70%)**  |
- Random에선 HMB를 키냐 안 키냐의 차이가 엄청나게 발생한다. 심지어 이의로 random write에서 성능이 큰 폭으로 떨어졌다.
+
+Random에선 HMB를 키냐 안 키냐의 차이가 엄청나게 발생한다. 심지어 이의로 random write에서 성능이 큰 폭으로 떨어졌다.
+
 ### References
 
 몇몇 참고 자료들
