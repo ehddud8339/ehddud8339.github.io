@@ -33,7 +33,7 @@ tags:
 	- TLC는 cell 당 3bit, SLC는 cell 당 1bit만 저장하여 2/3은 활용할 수 없게 되는 것.
 - 심지어 SLC WR에서 영구 저장을 위해 TLC로 이동하는 **reclamation**은 I/O 지연을 크게 증가시킨다.
 
-![[Pasted image 20261209093651.png]]
+![[FlexHMB_fig2.png]]
 
 논문의 Fig 2.는 8GB 메모리를 가지는 모바일 환경에서 data-intensive 앱을 실행 시켰을 때, write 양과 사용하는 메모리를 보여준다.
 
@@ -50,7 +50,7 @@ HMB는 결국 휘발성 메모리이므로 **consistency**를 보장해야 하�
 
 ## 2. FlexHMB
 
-![[Pasted image 20261209093703.png]]
+![[FlexHMB_fig3.png]]
 
 Fig. 3은 저자들의 제안 기법을 보여준다. 전체 구성 요소는
 1. **WB manager**
@@ -65,7 +65,7 @@ Fig. 3은 저자들의 제안 기법을 보여준다. 전체 구성 요소는
 
 ### 2.1 WB Manager
 
-![[Pasted image 20261209094509.png]]
+![[FlexHMB fig4.png]]
 
 Fig. 4는 FlexHMB에서 `write()` requests의 처리 과정을 보여준다.
 
@@ -87,7 +87,7 @@ Read 요청에서는 local WB에 요청한 데이터가 있는지 확인하기 �
 
 ### 2.2 Write Transaction
 
-![[Pasted image 20261209164504.png]]
+![[FlexHMB_fig5.png]]
 
 저자들은 **Order consistency**를 지키기 위해 **Transaction ID**(trID)를 도입하였다. SSD로 전달되는 모든 write request에 trID를 부여한다.
 - trID는 OOB(Out-of-Band) 영역에 trID와 transaction에 포함된 NAND page 수가 기록되어 있다.
@@ -103,7 +103,7 @@ Read 요청에서는 local WB에 요청한 데이터가 있는지 확인하기 �
 
 ### 2.3 HMB Manager
 
-![[Pasted image 20261209200505.png]]
+![[FlexHMB_fig6.png]]
 
 마지막으론 **HMB manager** 기반의 동적 HMB 크기 조절이다. HMB manager는
 1. **DAM**(Detact and Arbitor Module):
@@ -119,7 +119,7 @@ Read 요청에서는 local WB에 요청한 데이터가 있는지 확인하기 �
 
 ## 3. Evaluation
 
-![[Pasted image 20261209203802.png]]
+![[FlexHMB_table1.png]]
 
 저자들은 TABLE 1과 같은 환경을 모사하여 아래와 같은 비교군을 만들어서 성능과 효율성, 오버헤드를 비교한다.
 
@@ -153,7 +153,7 @@ Read 요청에서는 local WB에 요청한 데이터가 있는지 확인하기 �
 | `LE`  | Low-End            | 최대 64 MB WB, D와 F 적용   |
 논문을 읽는데, 각 비교군이 표로 설명되어 있지 않아 AI의 힘을 빌렸다...
 
-![[Pasted image 20261209204029.png]]
+![[FlexHMB_fig8.png]]
 
 Fig. 8은 각 애플리케이션 및 동작에 따른 write(a), read(b) latency를 보여준다. 전체적으로 **FlexHMB-D-F**가 낮은 write, read 모두 낮은 latency를 보여주는데, **install, office**의 write latency에서 `noF`가 높은 지연을 유발한다.
 
