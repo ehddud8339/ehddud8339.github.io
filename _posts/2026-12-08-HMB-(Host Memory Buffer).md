@@ -51,7 +51,7 @@ HMB의 개념은 어려울 것 없이, *"DRAM이 없다고? 그럼 호스트 DRA
 >  HPB는 NVMe가 아닌 JEDEC 기반의 UFS(Universal Flash Storage)에서 **L2P mapping caching**이라는 명확한 목적을 가지고 제안되었다. [논문](https://www.usenix.org/conference/hotstorage17/program/presentation/jeong)
 >  또한, HMB와 같이 SSD 컨트롤러가 아닌 **UFS 드라이버**(Driver)가 HPB에 접근할 수 있다는 점에서 차이가 있다.
 
-![HMB 개념도|577](../assets/img/posts/2026-12-08/HMB_overview.png)
+![HMB개념도|577](../assets/img/posts/2026-12-08/HMB_overview.png)
 
 위의 그림은 인터넷에 있던 여러 HMB figure를 조합해서 그린 개념도다.
 1. 호스트의 CPU가 NVMe SSD에게 NVMe CMD를 제출하면 
@@ -128,7 +128,7 @@ struct nvme_host_mem_buf_desc {
 
 DMA 위치를 찾아갈 때에는 `((uint64_t)DW14 << 32) | (DW13 & ~0xfu)`로 시작 주소를 찾고, descriptor entry(16Byte) 씩 움직인다.
 
-![HMB 할당|383](../assets/img/posts/2026-12-08/HMB_alloc_fig.png)
+![HMB할당|383](../assets/img/posts/2026-12-08/HMB_alloc_fig.png)
 
 나는 HMB를 지원하는 하드웨어가 없으므로 [FEMU](https://github.com/MoatLab/FEMU) 를 활용하여 HMB를 사용해보자. HMB를 활성화하려면 기본 설정에 `hmpre`를 원하는 크기로 맞춰야 한다.
 
