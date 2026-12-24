@@ -1,0 +1,215 @@
+{
+  "main": {
+    "id": "412e4657a6339fca",
+    "type": "split",
+    "children": [
+      {
+        "id": "5f5624fdcd7b447c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1fa7a7db4116381f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "_posts/2026-12-08-HMB-(Host Memory Buffer).md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "2026-12-08-HMB-(Host Memory Buffer)"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "a92b04d7489e556e",
+    "type": "split",
+    "children": [
+      {
+        "id": "87d04a45a326fecd",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "fd1fd820f733a17e",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "파일 탐색기"
+            }
+          },
+          {
+            "id": "ac5c901f75085db5",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "검색"
+            }
+          },
+          {
+            "id": "9243f6882f34362d",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "북마크"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "fe17e39d89b4ee8e",
+    "type": "split",
+    "children": [
+      {
+        "id": "d2f8e6a63e7cb6d8",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "0748628b9e7b7039",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "무제.canvas",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "무제 의 백링크"
+            }
+          },
+          {
+            "id": "d2852e17f2ff4ee9",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "무제.canvas",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "무제 의 나가는 링크"
+            }
+          },
+          {
+            "id": "bff9ca7b0665ed91",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "태그"
+            }
+          },
+          {
+            "id": "520bce83e85d8d45",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "모든 속성"
+            }
+          },
+          {
+            "id": "73caa294be9a98b2",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "무제.canvas",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "무제 의 개요"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:빠른 전환기 열기": false,
+      "graph:그래프 뷰 열기": false,
+      "canvas:새 캔버스 만들기": false,
+      "daily-notes:오늘의 일일 노트 열기": false,
+      "templates:템플릿 삽입": false,
+      "command-palette:명령어 팔레트 열기": false,
+      "bases:새 베이스 생성하기": false
+    }
+  },
+  "active": "1fa7a7db4116381f",
+  "lastOpenFiles": [
+    "_posts/2026-12-09-A-Flexible-HMB-Design-Toward-Bufferless-Mobile-Flash.md",
+    "_posts/2026-12-11-Transparent-DAX-Mappings-Towards-Automatic-Kernel-Bypass-with-CXL-Based-Hybrid-SSDs.md",
+    "_posts/2026-12-08-HMB-(Host Memory Buffer).md",
+    "assets/img/posts/2026-12-09/table1.png",
+    "assets/img/posts/2026-12-09/fig8.png",
+    "assets/img/posts/2026-12-09/fig6.png",
+    "assets/img/posts/2026-12-09/fig5.png",
+    "assets/img/posts/2026-12-09/fig3.png",
+    "assets/img/posts/2026-12-09/fig2.png",
+    "assets/img/posts/2026-12-09/fig4.png",
+    "assets/img/posts/2026-12-08/HMB figure.png",
+    "assets/img/posts/2026-12-08/HMB allocation figure.png",
+    "asst.md",
+    "_posts/2026-02-07-[FAST'26]-Rearchitecting-Buffered-IO-in-the-Era-of-High-Bandwidth-SSDs copy.md",
+    "assets/img/posts/2026-12-09",
+    "_posts/2026-03-04-Lockify-Understanding-Linux-Distributed-Lock-Management-Overheads-in-Shared-Storage.md",
+    "Notes.md",
+    "무제.base",
+    "README.md",
+    "_posts/2025-11-21-[FAST'25]-Rethinking-the-Request-to-IO-Transformation-Process-of-File-Systems-for-Full-Utilization-of-High-Bandwidth-SSDs.md",
+    "_posts/2026-01-26-[OSDI'21]-Rearchitecting-Linux-Storage-Stack-for-uµs-Latency-and-High-Throughput.md",
+    "2026-03-04.md",
+    "assets/img/posts/2026-12-08",
+    "무제.canvas"
+  ]
+}
